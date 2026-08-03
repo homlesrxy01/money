@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>随手财务</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">个人财务管理小程序原型</p>
+          <h1>一张表看清收入、支出、预算与礼金</h1>
+          <p class="hero-copy">把日常流水、月度预算、人情往来放在同一个视图里；消费后用快捷入口 10 秒完成记账。</p>
+        </div>
+        <button id="quickExpenseButton" class="primary-action">+ 快捷记一笔</button>
+      </section>
+
+      <section class="summary-grid" aria-label="财务概览">
+        <article class="summary-card income"><span>本月收入</span><strong id="incomeTotal">¥0</strong></article>
+        <article class="summary-card expense"><span>本月支出</span><strong id="expenseTotal">¥0</strong></article>
+        <article class="summary-card budget"><span>预算剩余</span><strong id="budgetLeft">¥0</strong></article>
+        <article class="summary-card gift"><span>礼金往来</span><strong id="giftTotal">¥0</strong></article>
+      </section>
+
+      <section class="content-grid">
+        <form id="entryForm" class="panel entry-form">
+          <div class="panel-heading">
+            <p class="eyebrow">新增记录</p>
+            <h2>收入 / 支出 / 预算 / 礼金</h2>
+          </div>
+          <label>类型
+            <select id="type" required>
+              <option value="expense">支出</option>
+              <option value="income">收入</option>
+              <option value="budget">预算</option>
+              <option value="gift">礼金</option>
+            </select>
+          </label>
+          <label>分类
+            <input id="category" list="categoryHints" placeholder="餐饮、工资、房租、婚礼礼金" required />
+            <datalist id="categoryHints">
+              <option value="餐饮"></option><option value="交通"></option><option value="工资"></option><option value="房租"></option><option value="礼金"></option>
+            </datalist>
+          </label>
+          <label>金额
+            <input id="amount" type="number" min="0.01" step="0.01" placeholder="88.00" required />
+          </label>
+          <label>日期
+            <input id="date" type="date" required />
+          </label>
+          <label>备注
+            <input id="note" placeholder="和朋友聚餐 / 收到红包" />
+          </label>
+          <button class="primary-action" type="submit">保存记录</button>
+        </form>
+
+        <section class="panel ledger-panel">
+          <div class="panel-heading with-filter">
+            <div><p class="eyebrow">财务列表</p><h2>最近记录</h2></div>
+            <select id="filterType" aria-label="按类型筛选">
+              <option value="all">全部</option><option value="income">收入</option><option value="expense">支出</option><option value="budget">预算</option><option value="gift">礼金</option>
+            </select>
+          </div>
+          <div class="ledger-table" role="table" aria-label="财务记录列表">
+            <div class="ledger-row ledger-head" role="row"><span>类型</span><span>分类</span><span>金额</span><span>日期</span><span>备注</span></div>
+            <div id="ledgerRows"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
